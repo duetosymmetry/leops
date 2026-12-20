@@ -1,0 +1,21 @@
+# LaTeX auxiliary files
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# Index and change history (doc package)
+*.idx
+*.ind
+*.ilg
+*.glo
+*.gls
+
+# hypdoc
+*.hd
+
+# Documentation built from leops.dtx
+/leops.pdf

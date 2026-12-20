@@ -1,0 +1,864 @@
+% \iffalse meta-comment
+%
+% Copyright (C) 2024--2026 by Leo C. Stein
+% -----------------------------------------
+%
+% This file may be distributed and/or modified under the
+% conditions of the LaTeX Project Public License, either version 1.3c
+% of this license or (at your option) any later version.
+% The latest version of this license is in:
+%
+%    https://www.latex-project.org/lppl.txt
+%
+% and version 1.3c or later is part of all distributions of LaTeX
+% version 2008 or later.
+%
+% This work has the LPPL maintenance status `maintained'.
+%
+% The Current Maintainer of this work is Leo C. Stein.
+%
+% This work consists of the files leops.dtx and leops.ins
+% and the derived file leops.cls.
+%
+% \fi
+%
+% \iffalse
+%<*driver>
+\ProvidesFile{leops.dtx}
+%</driver>
+%<class>\NeedsTeXFormat{LaTeX2e}
+%<class>\ProvidesClass{leops}
+%<*class>
+    [2026/12/20 v2.1 Leo's problem set class]
+%</class>
+%
+%<*driver>
+\documentclass{ltxdoc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\EnableCrossrefs
+\CodelineIndex
+\RecordChanges
+\begin{document}
+  \DocInput{leops.dtx}
+  \PrintChanges
+  \PrintIndex
+\end{document}
+%</driver>
+% \fi
+%
+% \CheckSum{0}
+%
+% \CharacterTable
+%  {Upper-case    \A\B\C\D\E\F\G\H\I\J\K\L\M\N\O\P\Q\R\S\T\U\V\W\X\Y\Z
+%   Lower-case    \a\b\c\d\e\f\g\h\i\j\k\l\m\n\o\p\q\r\s\t\u\v\w\x\y\z
+%   Digits        \0\1\2\3\4\5\6\7\8\9
+%   Exclamation   \!     Double quote  \"     Hash (number) \#
+%   Dollar        \$     Percent       \%     Ampersand     \&
+%   Acute accent  \'     Left paren    \(     Right paren   \)
+%   Asterisk      \*     Plus          \+     Comma         \,
+%   Minus         \-     Point         \.     Solidus       \/
+%   Colon         \:     Semicolon     \;     Less than     \<
+%   Equals        \=     Greater than  \>     Question mark \?
+%   Commercial at \@     Left bracket  \[     Backslash     \\
+%   Right bracket \]     Circumflex    \^     Underscore    \_
+%   Grave accent  \`     Left brace    \{     Vertical bar  \|
+%   Right brace   \}     Tilde         \~}
+%
+% \changes{v2}{2024/01/16}{Second version of the class}
+% \changes{v2.1}{2026/12/20}{Converted to \texttt{.dtx} with
+%   documentation}
+% \changes{v2.1}{2026/12/20}{Solution box uses \textsf{tcolorbox}
+%   instead of \textsf{mdframed}}
+% \changes{v2.1}{2026/12/20}{\texttt{exercise} now runs the
+%   \textsf{amsthm} end code}
+%
+% \GetFileInfo{leops.dtx}
+%
+% \DoNotIndex{\newcommand,\renewcommand,\def,\edef,\let,\else,\fi,\relax}
+% \DoNotIndex{\RequirePackage,\setcounter,\addtocounter,\stepcounter}
+% \DoNotIndex{\value,\arabic,\alph,\roman,\begin,\end,\par,\newpage}
+% \DoNotIndex{\textbf,\emph,\bf,\sc,\\,\#,\@ne,\m@ne,\@enumdepth}
+% \DoNotIndex{\advance,\ifx,\vskip,\numexpr,\the,\typeout,\@ifundefined}
+%
+% \title{The \textsf{leops} class\thanks{This document corresponds
+%   to \textsf{leops}~\fileversion, dated \filedate.}}
+% \author{Leo C. Stein}
+% \date{\filedate}
+%
+% \maketitle
+%
+% \begin{abstract}
+%   \textsf{leops} is a document class for problem sets (homework
+%   assignments).  Each problem can live in its own file in a central
+%   bank, where it compiles on its own with its solution showing.  A
+%   short wrapper file for each assignment then pulls in the problems it
+%   needs, and can be typeset with or without solutions.  The class
+%   numbers problems, parts and equations, keeps track of points, and
+%   prints a course header.
+% \end{abstract}
+%
+% \tableofcontents
+%
+% \section{Usage}
+%
+% \subsection{Loading the class and setting parameters}
+%
+% The class is based on \textsf{article}, and any option that
+% \textsf{leops} does not know is passed on to it.
+% \begin{verbatim}
+% \documentclass[10pt, letterpaper, solutions]{leops}
+% \end{verbatim}
+%
+% All of the settings below are \meta{key}=\meta{value} options.  They
+% can be given as class options, or set at any later point with
+% \DescribeMacro{\pssetup}
+% \cs{pssetup}\marg{key=value list}, for example
+% \begin{verbatim}
+% \pssetup{
+%   psnum={03},
+%   psdue={Thursday, Sep.~17, 2026, by 6:00PM}}
+% \end{verbatim}
+%
+% \begin{description}
+% \item[\texttt{solutions}] (\texttt{true} or \texttt{false}) Whether
+%   \texttt{solution} environments are typeset.  Writing just
+%   \texttt{solutions} means \texttt{solutions=true}.
+% \item[\texttt{used}] (\texttt{true} or \texttt{false}) Whether the
+%   notes made with \cs{used} are printed.
+% \item[\texttt{schoolname}, \texttt{deptname}, \texttt{coursename},
+%   \texttt{coursenum}, \texttt{termyear}, \texttt{instructor}] Text for
+%   the course header printed by \cs{makeheader}.
+% \item[\texttt{psnum}] The problem set number.
+% \item[\texttt{psdue}] The due date, as free text.
+% \end{description}
+%
+% \DescribeMacro{\showsolutions}
+% \DescribeMacro{\hidesolutions}
+% \cs{showsolutions} and \cs{hidesolutions} are short for
+% \cs{pssetup}|{solutions=true}| and \cs{pssetup}|{solutions=false}|.
+%
+% \subsection{Default for \texttt{solutions} and \texttt{used}}
+%
+% Both \texttt{solutions} and \texttt{used} default to \texttt{false},
+% with two exceptions where they default to \texttt{true}:
+% \begin{itemize}
+% \item when \textsf{leops} is loaded by the \textsf{standalone} class,
+%   that is, when a single problem from the bank is compiled on its own;
+% \item when the macro \cs{solutionmode} is defined before the class is
+%   loaded.  This lets two small files share one problem set body, for
+%   example a file |pset01-sol.tex| containing
+% \begin{verbatim}
+% \def\solutionmode{}
+% \input{pset01}
+% \end{verbatim}
+% \end{itemize}
+% A value given explicitly, as a class option or with \cs{pssetup},
+% always wins over the default.
+%
+% \subsection{The configuration file \texttt{leops.cfg}}
+%
+% When the class is loaded, it looks for a file \texttt{leops.cfg},
+% first in the current directory and then in its parent directory, and
+% reads the first one it finds.  This is the place for settings shared
+% by every problem set of a course, typically
+% \begin{verbatim}
+% \pssetup{
+%   coursename={Grad Electromagnetism II},
+%   coursenum={Phys.~7360},
+%   termyear={Fall 2026}}
+% \end{verbatim}
+% With one directory per problem set, the file goes in the directory
+% above them.  The configuration file is read before the class options
+% are processed, so class options override it.
+%
+% \subsection{The header}
+%
+% \DescribeMacro{\makeheader}
+% \cs{makeheader} prints the school, department, course, instructor
+% and term, then ``Problem Set \meta{psnum}'' (followed by
+% ``--- SOLUTIONS'' when solutions are shown) and the due date.
+%
+% \subsection{Problems}
+%
+% \DescribeEnv{exercise}
+% Each problem is an \texttt{exercise} environment, with an optional
+% title:
+% \begin{verbatim}
+% \begin{exercise}[Gaussian pulse propagation]
+%   ...
+% \end{exercise}
+% \end{verbatim}
+% Problems are labelled ``Problem 1'', ``Problem 2'', and so on, and each
+% gets a PDF bookmark.  Equations are numbered within problems (1.1,
+% 1.2, \dots).  An \texttt{enumerate} inside a problem labels its parts
+% (a), (b), \dots, and a nested one (i), (ii), \dots; a reference to a
+% part prints as e.g.\ 2c.
+%
+% \DescribeMacro{\exerstartswithlist}
+% If a problem starts directly with a list, put \cs{exerstartswithlist}
+% before the list to fix the vertical spacing.
+%
+% \subsection{Points}
+%
+% \DescribeMacro{\points}
+% \cs{points}\marg{n} prints ``[\meta{n} points]'' (or ``[1 point]'', or
+% nothing at all for 0) and adds \meta{n} to the points of the current
+% problem and to the total.  It is typically used at the start of each
+% part:
+% \begin{verbatim}
+% \item \points{6} Find the dispersion relation ...
+% \end{verbatim}
+%
+% \DescribeMacro{\pointsTable}
+% \cs{pointsTable} prints a table with the points of each problem and
+% the total.  It only counts problems that come before it, so it belongs
+% at the end of the document.
+%
+% \subsection{Solutions}
+%
+% \DescribeEnv{solution}
+% A \texttt{solution} environment is typeset in a shaded box that can
+% break across pages, starting with ``\textbf{\emph{Solution:}}''.  An
+% optional argument replaces that label.  Equations inside solutions
+% are numbered separately, as (S1.1), (S1.2), \dots, and the numbering
+% continues across all the solutions in one problem.
+%
+% When \texttt{solutions=false} the environment is skipped entirely.
+% This uses the \texttt{comment} environment of the \textsf{verbatim}
+% package, so |\end{solution}| has to be on a line by itself.
+%
+% \DescribeMacro{\ifsolutions}
+% \DescribeMacro{\ifnotsolutions}
+% \DescribeMacro{\ifLPSsolutions}
+% For smaller pieces of text, \cs{ifsolutions}\marg{text} typesets
+% \meta{text} only when solutions are shown,
+% \cs{ifnotsolutions}\marg{text} only when they are hidden, and
+% \cs{ifLPSsolutions}\marg{with}\marg{without} chooses between two
+% texts.
+%
+% \DescribeMacro{\workpage}
+% \cs{workpage} starts a new page.  When solutions are hidden, it also
+% adds a page marked ``work space --- intentionally blank''.
+%
+% \subsection{A bank of problems}
+%
+% \DescribeMacro{\used}
+% \cs{used}\marg{text} puts a margin note ``[Used: \meta{text}]'' when
+% \texttt{used=true}.  It is meant for recording which assignments a
+% problem has appeared in.
+%
+% \DescribeMacro{\addexercisepath}
+% \cs{addexercisepath}\marg{paths} adds directories, each in its own
+% pair of braces, to the list that \cs{input} searches.  The intended
+% layout is a bank of problems, one per file, sorted into
+% subdirectories, next to one directory per term with a short wrapper
+% file for each assignment.  For example:
+% \begin{verbatim}
+% Phys 7360/
+% |-- exercises/
+% |   |-- dispersion-absorption/
+% |   |   |-- gaussian-pulse-propagation.tex
+% |   |   \-- various-dispersion-relations.tex
+% |   \-- ...
+% \-- 2026 Fall/
+%     \-- psets/
+%         |-- leops.cfg
+%         |-- 01/
+%         |   \-- pset01.tex
+%         \-- ...
+% \end{verbatim}
+% Here \texttt{leops.cfg} holds the course settings for the term; it is
+% found because it is in the parent directory of each problem set.
+%
+% Each problem in the bank is a complete \textsf{standalone} document,
+% so that it can be compiled on its own (with its solution showing):
+% \begin{verbatim}
+% \documentclass[crop=false, class=leops]{standalone}
+% \begin{document}
+% \begin{exercise}[Various dispersion relations]
+%   \used{2024 Fall pset01}%
+%   ...
+% \end{exercise}
+% \end{document}
+% \end{verbatim}
+% The wrapper for an assignment, such as \texttt{pset01.tex} above,
+% then pulls in the problems it needs:
+% \begin{verbatim}
+% \documentclass[solutions]{leops}
+% \pssetup{psnum={01}, psdue={...}}
+% \usepackage{standalone}
+% \addexercisepath{{../../../exercises/}}
+% \begin{document}
+% \makeheader
+% \input{dispersion-absorption/various-dispersion-relations}
+% \end{document}
+% \end{verbatim}
+% The \textsf{standalone} package makes \cs{input} skip each problem's
+% own preamble.  Paths are relative to the wrapper's directory; the
+% trailing slash is optional.
+%
+% \subsection{Extra math macros}
+%
+% The class also defines some shorthands:
+% \begin{center}
+% \begin{tabular}{ll}
+%   \cs{bs}\marg{x} & \cs{boldsymbol}\marg{x} \\
+%   \cs{pd} & \cs{partial} \\
+%   \cs{cd} & \cs{nabla} \\
+%   \cs{nn} & \cs{nonumber} \\
+%   \cs{avg}\marg{x} & angle brackets around \meta{x} \\
+%   \cs{poiss}\marg{f}\marg{g} & Poisson bracket $\{f, g\}$ \\
+%   \cs{dd} & upright differential d with spacing \\
+%   \cs{diag}, \cs{sign}, \cs{sech}, \cs{sinc}, \cs{arcsinh}, \cs{Tr}
+%     & math operators
+% \end{tabular}
+% \end{center}
+%
+% \StopEventually{}
+%
+% \section{Implementation}
+%
+%    \begin{macrocode}
+%<*class>
+%    \end{macrocode}
+%
+% \subsection{Options}
+%
+% Options are handled with \textsf{kvoptions}, using the family
+% |LPS| and the prefix |LPS@|, so the value of e.g.\ \texttt{psnum} is
+% stored in \cs{LPS@psnum} and the switch for \texttt{solutions} is
+% \cs{ifLPS@solutions}.
+%    \begin{macrocode}
+\RequirePackage{xkeyval}
+\RequirePackage{kvoptions}
+\RequirePackage{kvsetkeys}
+
+\SetupKeyvalOptions{%
+  family=LPS,%
+  prefix=LPS@%
+}
+%    \end{macrocode}
+%
+% The defaults of \texttt{solutions} and \texttt{used} depend on
+% whether \cs{solutionmode} is defined and on whether we were loaded by
+% the \textsf{standalone} class (which defines \cs{ifstandalone}).
+%    \begin{macrocode}
+%% The user can \def\solutionmode{} before loading the package in order
+%% to change the default value of solutions=true or false,
+%% and used=true or false. This allows
+%% you to use the same file, without setting solutions at all, in two
+%% files, to make one file be solutions and the other only questions.
+%% Default values for keyword solutions:
+%%   - When the macro \solutionmode is defined before we're loaded,
+%%     default solutions=used=true
+%%  -  When the macro \ifstandalone is defined and is true,
+%%     default solutions=used=true
+%%  -  All other cases, default solutions=used=false
+%% But of course the user can pass a keyval, which overrides the default.
+\@ifundefined{solutionmode}
+{% Not forced into solutionmode... check to see if we were loaded by class standalone
+  \@ifundefined{ifstandalone}
+  {\DeclareBoolOption[false]{solutions}\DeclareBoolOption[false]{used}}
+  {\ifstandalone
+      \DeclareBoolOption[true]{solutions}\DeclareBoolOption[true]{used}
+    \else
+      % I'm not sure how we can get to this branch... but still.
+      \DeclareBoolOption[false]{solutions}\DeclareBoolOption[false]{used}
+    \fi}}
+{\DeclareBoolOption[true]{solutions}\DeclareBoolOption[true]{used}}
+%    \end{macrocode}
+%
+% The text options, with their defaults.
+%    \begin{macrocode}
+\DeclareStringOption[{UNIVERSITY OF MISSISSIPPI}]{schoolname}
+\DeclareStringOption[{Department of Physics and Astronomy}]{deptname}
+\DeclareStringOption[{Grad Electromagnetism I}]{coursename}
+\DeclareStringOption[{Phys.~721}]{coursenum}
+\DeclareStringOption[{Spring 2024}]{termyear}
+\DeclareStringOption[{Prof.\ Leo~C.~Stein}]{instructor}
+
+\DeclareStringOption[01]{psnum}
+\DeclareStringOption[{Monday, Jan.~31, 2022, by 11:59PM}]{psdue}
+%    \end{macrocode}
+%
+% \begin{macro}{\pssetup}
+% \begin{macro}{\showsolutions}
+% \begin{macro}{\hidesolutions}
+% Set options after the class is loaded.
+%    \begin{macrocode}
+%% This allows the user to set the parameters later, for example
+%% \pssetup{solutions=false}
+%% or
+%% \pssetup{psdue={Some other day}}
+\def\pssetup{\kvsetkeys{LPS}}
+%% shortcuts
+\newcommand{\showsolutions}{\pssetup{solutions=true}}
+\newcommand{\hidesolutions}{\pssetup{solutions=false}}
+%    \end{macrocode}
+% \end{macro}
+% \end{macro}
+% \end{macro}
+%
+% Read \texttt{leops.cfg} from this directory or its parent, before
+% processing the class options so that those take precedence.
+%    \begin{macrocode}
+\InputIfFileExists{./leops.cfg}{%
+  \typeout{Loading local ./leops.cfg}%
+}{%
+  \InputIfFileExists{../leops.cfg}{%
+    \typeout{Loading local ../leops.cfg}%
+ }{\typeout{No leops.cfg file found in this dir or one higher.}}}
+%    \end{macrocode}
+%
+% Unknown options go to \textsf{article}.
+%    \begin{macrocode}
+\DeclareDefaultOption{\PassOptionsToClass{\CurrentOption}{article}}
+
+\ProcessKeyvalOptions*
+
+%%\DeclareOption*{\PassOptionsToClass{\CurrentOption}{article}}
+%%\ProcessOptions\relax
+
+%% Base class is article
+\LoadClass{article}
+%    \end{macrocode}
+%
+% \subsection{Packages and page layout}
+%
+%    \begin{macrocode}
+\RequirePackage[margin=1in]{geometry}
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\RequirePackage{amsfonts}
+\RequirePackage{amsthm}
+\RequirePackage{fifo-stack}
+\RequirePackage{mathrsfs}
+\RequirePackage{xcolor}
+\RequirePackage{bbm}
+\RequirePackage{slashed}
+\RequirePackage{siunitx}
+\RequirePackage{tabularx}
+
+%% UTF8 always!
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{lmodern}
+\RequirePackage{microtype}
+
+%% To be able to [resume] an enumerate
+\RequirePackage{enumitem}
+%    \end{macrocode}
+%
+% The footer shows ``Page \meta{n} of \meta{total}''.
+%    \begin{macrocode}
+%% Better page numbering
+\RequirePackage{fancyhdr}
+\RequirePackage{lastpage}
+\pagestyle{fancy}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyhead{}
+\cfoot{Page \thepage\ of \pageref*{LastPage} }
+
+\RequirePackage{marginnote}
+
+%% for good coloured links
+\RequirePackage[unicode, colorlinks, allcolors=blue!70!black, linktocpage, pdfusetitle]{hyperref}
+\RequirePackage[all]{hypcap}
+
+\RequirePackage{graphicx}
+\RequirePackage{bm} % boldmath
+
+\RequirePackage{ifthen}
+\RequirePackage{verbatim}
+\RequirePackage{caption}
+\RequirePackage{subfig}
+%    \end{macrocode}
+%
+% \begin{environment}{solframe}
+% The shaded box around solutions: 10pt rounded corners, inner margins
+% of 10pt and $0.4$\cs{baselineskip}, and \cs{topsep} above and below.
+%    \begin{macrocode}
+%% For colored boxes
+\RequirePackage[breakable]{tcolorbox}
+%% 10pt rounded corners,
+%% inner margins 10pt / 0.4\baselineskip, \topsep above and below
+\newtcolorbox{solframe}{%
+  breakable,
+  parbox=false,
+  colback=gray!15, colframe=gray!15,
+  arc=10pt, boxrule=0.4pt, boxsep=0pt,
+  left=10pt, right=10pt,
+  top=0.4\baselineskip, bottom=0.4\baselineskip,
+  before skip=\topsep, after skip=\topsep}
+%    \end{macrocode}
+% \end{environment}
+%
+%    \begin{macrocode}
+%% More TikZ stuff
+\RequirePackage{tikz}
+\usetikzlibrary{calc, arrows, arrows.meta, decorations.pathreplacing,
+  backgrounds}
+%    \end{macrocode}
+%
+% \subsection{Counters}
+%
+% Equations inside solutions have their own counter, |soleq|; while a
+% solution is open, the ordinary equation number is kept in |eqtemp|.
+% See \url{https://tex.stackexchange.com/a/530828/34063}.
+%    \begin{macrocode}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Have a different counter for equations within a solution env
+%% See discussion at https://tex.stackexchange.com/a/530828/34063
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcounter{eqtemp} % For storing ordinary eq counter
+\newcounter{soleq}  % For eq counter during solution mode
+%    \end{macrocode}
+%
+% \subsection{Points}
+%
+% |LPS@problemPoints| counts the points of the current problem and
+% |LPS@totalPoints| those of the whole document.  When a problem ends,
+% its points are pushed onto the stack |LPS@pointsArr| (from
+% \textsf{fifo-stack}).
+%    \begin{macrocode}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Keeping track of points
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcounter{LPS@problemPoints}
+\newcounter{LPS@totalPoints}
+\FSCreate{LPS@pointsArr}{X}
+%    \end{macrocode}
+%
+% \begin{macro}{\points}
+%    \begin{macrocode}
+\def\LPS@zero{0}
+\def\LPS@one{1}
+\newcommand{\points}[1]{%
+  \addtocounter{LPS@problemPoints}{#1}%
+  \addtocounter{LPS@totalPoints}{#1}%
+  \def\LPS@val{#1}%
+  \ifx\LPS@val\LPS@zero%
+  \else%
+    \ifx\LPS@val\LPS@one%
+    [1~point]%
+    \else%
+    [#1~points]%
+    \fi%
+  \fi}
+%    \end{macrocode}
+% \end{macro}
+%
+% \subsection{Problems}
+%
+% \begin{macro}{\exerstartswithlist}
+% A theorem-like environment that starts with a list gets the wrong
+% spacing; see the \textsf{amsthm} documentation.
+%    \begin{macrocode}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+%% We will use amsthm to number our exercises (then we can number
+%% equations within them)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+
+%% See discussion in http://www.ams.org/arc/tex/amscls/amsthdoc.pdf
+%% about theorems beginning with lists, which messes up spacing
+%% When starting an exercise with an enum, we should do this:
+%% \begin{exercise}[...]
+%%   \leavevmode \vspace{-\baselineskip}
+%%   \begin{enumerate}
+%%     \item ...
+%%   \end{enumerate}
+%% \begin{exercise}
+
+\newcommand{\exerstartswithlist}{\leavevmode \vspace{-\baselineskip}}
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{environment}{exercise}
+% Problems are an \textsf{amsthm} theorem, so that equations and
+% \texttt{enumerate} items can be numbered within them.
+%    \begin{macrocode}
+\newtheoremstyle{probstyle}%
+  {}{}%
+  {}{}%
+  {\bfseries}{.}%
+  {\newline}% 
+  {\thmname{#1}\thmnumber{ #2}\thmnote{: #3}}
+\theoremstyle{probstyle}
+\newtheorem{exercise}{Problem}
+\numberwithin{equation}{exercise}
+\numberwithin{enumi}{exercise}
+\renewcommand\theenumi{\arabic{exercise}\alph{enumi}}
+\renewcommand\labelenumi{(\alph{enumi})}
+\renewcommand\labelenumii{(\roman{enumii})}
+
+\newcommand{\LPS@advanceenumlev}{\advance\@enumdepth\@ne}
+\newcommand{\LPS@retractenumlev}{\advance\@enumdepth\m@ne}
+%    \end{macrocode}
+%
+% Wrap the \textsf{amsthm} environment to add a PDF bookmark (this
+% needs the optional title) and to reset the solution equation counter.
+% The original begin and end code are both kept and called.
+% \changes{v2.1}{2026/12/20}{Call the saved \cs{endexercise}}
+%    \begin{macrocode}
+%%\AtBeginEnvironment{exercise}{\LPS@advanceenumlev\setcounter{soleq}{0}}
+%%\AtEndEnvironment{exercise}{\LPS@retractenumlev}
+
+%% \AtBeginEnvironment{exercise}{\setcounter{soleq}{0}%
+%%   \addtocounter{exercise}{1}%
+%%   \belowpdfbookmark{Problem \theexercise}{exer.\theexercise}%
+%%   \addtocounter{exercise}{-1}}
+
+%% Back up the old definition of exercise, then renew it to make a PDF
+%% bookmark (and also reset soleq, but we could do that with
+%% AtBeginEnvironment instead; this is needed to capture the argument)
+\let\LPS@oldexercise\exercise
+\let\LPS@oldendexercise\endexercise
+\RenewDocumentEnvironment{exercise}{ o }{%
+  \setcounter{soleq}{0}%
+  \addtocounter{exercise}{1}%
+  \belowpdfbookmark{Problem \theexercise%
+  \IfNoValueTF{#1}{.}{: #1.}}
+  {exer.\theexercise}%
+  \addtocounter{exercise}{-1}%
+  \IfNoValueTF{#1}{\LPS@oldexercise}{\LPS@oldexercise[#1]}}%
+  {\LPS@oldendexercise}
+%    \end{macrocode}
+%
+% Reset the points at the start of each problem, and record them at
+% the end.
+%    \begin{macrocode}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Handle points at beginning/end of exercise
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\AtBeginEnvironment{exercise}{\setcounter{LPS@problemPoints}{0}}
+\AtEndEnvironment{exercise}{\FSUnshift{LPS@pointsArr}{\theLPS@problemPoints}}
+%    \end{macrocode}
+% \end{environment}
+%
+% \begin{macro}{\pointsTable}
+% Build the two rows of the table by popping the points of each
+% problem off the stack.  See
+% \url{https://tex.stackexchange.com/a/76207/34063}.
+%    \begin{macrocode}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% To generate a table of problem points
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcounter{LPS@tmpProbno}
+\newcounter{LPS@probs}
+\newcommand{\pointsTable}{%
+%% See https://tex.stackexchange.com/a/76207/34063
+\setcounter{LPS@tmpProbno}{0}%
+\setcounter{LPS@probs}{\FSSize{LPS@pointsArr}}%
+\def\LPS@probNoLine{\#}%
+\def\LPS@probPtsLine{pts}%
+\FSPush{LPS@pointsArr}{}% So that we pop first, so we don't pop past end
+\whiledo{\numexpr\value{LPS@tmpProbno} < \value{LPS@probs}}{%
+  \stepcounter{LPS@tmpProbno}\FSPop{LPS@pointsArr}%
+  \edef\LPS@probNoLine{\LPS@probNoLine & \theLPS@tmpProbno}%
+  \edef\LPS@probPtsLine{\LPS@probPtsLine & \FSTop{LPS@pointsArr}}%
+}%
+\edef\LPS@probNoLine{\LPS@probNoLine & Total}%
+\edef\LPS@probPtsLine{\LPS@probPtsLine & \theLPS@totalPoints}%
+\stepcounter{LPS@probs}%
+\begin{tabularx}{1.0\linewidth}{r|*{\value{LPS@probs}}{l}}
+  \LPS@probNoLine \\
+  \LPS@probPtsLine
+\end{tabularx}%
+}
+%    \end{macrocode}
+% \end{macro}
+%
+% \subsection{Solutions}
+%
+% \begin{environment}{solution}
+% When solutions are shown, switch to the solution equation counter
+% and numbering, and open a \texttt{solframe}.  It is opened with
+% \cs{solframe} rather than |\begin{solframe}|, since the matching
+% |\end| is in the end code.  When solutions are hidden, the body is
+% skipped with \textsf{verbatim}'s \cs{comment}.
+%    \begin{macrocode}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+%% The following commands are for inserting solutions. They test the
+%% value of LPS@solutions, which can be (re)set by e.g.
+%% \pssetup{solutions=true}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newenvironment{solution}[1][Solution:]
+{\ifLPS@solutions%
+\setcounter{eqtemp}{\value{equation}}% Back up equation counter
+\setcounter{equation}{\value{soleq}}% Restore solution eq number
+\renewcommand\theequation{S\arabic{exercise}.\arabic{equation}}% Change the formatting
+\let\backuptheHequation\theHequation% Save the contents of the \theHequation
+\renewcommand\theHequation{S.\arabic{exercise}.\arabic{equation}}% For hyperref
+\solframe% Start the solframe env; can't use \begin{} in here
+\textbf{\emph{#1}} % A paragraph started by Solution:
+\else%
+\comment% In this case it's a comment (requires verbatim)
+\fi}
+%    \end{macrocode}
+% \end{environment}
+%
+% \begin{macro}{\ifsolutions}
+% \begin{macro}{\ifnotsolutions}
+% \begin{macro}{\ifLPSsolutions}
+%    \begin{macrocode}
+{\ifLPS@solutions%
+\endsolframe% end the solframe env
+\setcounter{soleq}{\value{equation}}% Back up sol eq counter
+\setcounter{equation}{\value{eqtemp}}% Restore main eq number
+\renewcommand\theequation{\arabic{equation}}% Restore eq formatting
+\let\theHequation\backuptheHequation% Restore \theHequation
+\else%
+\endcomment%
+\fi}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% For one-off things that should be on/off depending on solution mode
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\ifsolutions}[1]
+{\ifLPS@solutions#1\else\fi}
+
+\newcommand{\ifnotsolutions}[1]
+{\ifLPS@solutions\else#1\fi}
+
+\newcommand{\ifLPSsolutions}[2]
+{\ifLPS@solutions#1\else#2\fi}
+%    \end{macrocode}
+% \end{macro}
+% \end{macro}
+% \end{macro}
+%
+% \subsection{The problem bank}
+%
+% \begin{macro}{\used}
+%    \begin{macrocode}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% The "used" command, for printing out when an exercise was used
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\used}[1]
+{\ifLPS@used\marginnote{[Used: #1]}\else\fi}
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\addexercisepath}
+% Append to \cs{input@path}, defining it first if needed.
+%    \begin{macrocode}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Common path addition
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\addexercisepath}[1]{%
+\providecommand*{\input@path}{} % In case not yet defined
+\g@addto@macro\input@path{#1} % Append to existing path
+}
+%    \end{macrocode}
+% \end{macro}
+%
+% \subsection{The header}
+%
+% \begin{macro}{\makeheader}
+%    \begin{macrocode}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Commands for making the pset header
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\makeheader}{
+\begin{center}
+{\bf \LPS@schoolname} \\
+\LPS@deptname\\
+\LPS@coursename\ (\LPS@coursenum) --- \LPS@instructor\ --- \LPS@termyear \\
+\end{center}
+
+\vskip 0.2in
+
+\begin{center}
+\ifLPS@solutions
+{\bf Problem Set \LPS@psnum\ --- SOLUTIONS}
+\else
+{\bf Problem Set \LPS@psnum}
+\fi
+\\
+
+\vskip 0.2in
+
+{\bf Due}: \LPS@psdue\\
+\end{center}
+}
+%    \end{macrocode}
+% \end{macro}
+%
+% \subsection{Math macros and work pages}
+%
+% \begin{macro}{\bs}
+% \begin{macro}{\pd}
+% \begin{macro}{\nn}
+% \begin{macro}{\cd}
+% \begin{macro}{\avg}
+% \begin{macro}{\poiss}
+% \begin{macro}{\dd}
+%    \begin{macrocode}
+%% User-defined macros.
+
+\newcommand{\bs}[1]{\boldsymbol{#1}}
+
+\newcommand{\pd}{\partial}
+\newcommand{\nn}{\nonumber}
+
+\newcommand{\cd}{\nabla}
+
+\newcommand{\avg}[1]{\left\langle{}#1\right\rangle}
+\newcommand{\poiss}[2]{\ensuremath{\left\{ #1, #2\right\}}}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+%    \end{macrocode}
+% \end{macro}
+% \end{macro}
+% \end{macro}
+% \end{macro}
+% \end{macro}
+% \end{macro}
+% \end{macro}
+%
+% \begin{macro}{\workpage}
+%    \begin{macrocode}
+\newcommand{\workpage}{%
+\newpage
+\ifnotsolutions{%
+\begin{center}{\sc [work space --- intentionally blank]}\end{center}
+\newpage
+}
+%    \end{macrocode}
+% \end{macro}
+%
+% \begin{macro}{\diag}
+% \begin{macro}{\sign}
+% \begin{macro}{\sech}
+% \begin{macro}{\sinc}
+% \begin{macro}{\arcsinh}
+% \begin{macro}{\Tr}
+%    \begin{macrocode}
+}
+
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\sign}{sign}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\sinc}{sinc}
+\DeclareMathOperator{\arcsinh}{arcsinh}
+\DeclareMathOperator{\Tr}{Tr}
+%    \end{macrocode}
+% \end{macro}
+% \end{macro}
+% \end{macro}
+% \end{macro}
+% \end{macro}
+% \end{macro}
+%
+%    \begin{macrocode}
+%</class>
+%    \end{macrocode}
+%
+% \Finale
+\endinput
