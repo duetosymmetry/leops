@@ -116,10 +116,17 @@
 \RequirePackage{subfig}
 
 % For colored boxes
-\RequirePackage[tikz]{mdframed}
-\newmdenv[roundcorner=10pt,
-          linecolor=gray!15,
-          backgroundcolor=gray!15]{solframe}
+\RequirePackage[breakable]{tcolorbox}
+% 10pt rounded corners,
+% inner margins 10pt / 0.4\baselineskip, \topsep above and below
+\newtcolorbox{solframe}{%
+  breakable,
+  parbox=false,
+  colback=gray!15, colframe=gray!15,
+  arc=10pt, boxrule=0.4pt, boxsep=0pt,
+  left=10pt, right=10pt,
+  top=0.4\baselineskip, bottom=0.4\baselineskip,
+  before skip=\topsep, after skip=\topsep}
 
 % More TikZ stuff
 \RequirePackage{tikz}

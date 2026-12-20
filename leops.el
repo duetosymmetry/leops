@@ -49,7 +49,7 @@ Return value is a list of paths."
                          "amsfonts" "amsthm" "xcolor" "tabularx"
                          "fontenc" "inputenc" "enumitem" "fancyhdr"
                          "hyperref" "graphicx" "bm" "verbatim"
-                         "caption" "mdframed" "tikz" "siunitx"
+                         "caption" "tcolorbox" "tikz" "siunitx"
                          "fifo-stack")
     (TeX-add-symbols
      '("pssetup" (TeX-arg-key-val LaTeX-leops-package-options-list))
