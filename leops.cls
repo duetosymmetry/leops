@@ -201,6 +201,7 @@
 % bookmark (and also reset soleq, but we could do that with
 % AtBeginEnvironment instead; this is needed to capture the argument)
 \let\LPS@oldexercise\exercise
+\let\LPS@oldendexercise\endexercise
 \RenewDocumentEnvironment{exercise}{ o }{%
   \setcounter{soleq}{0}%
   \addtocounter{exercise}{1}%
@@ -208,7 +209,8 @@
   \IfNoValueTF{#1}{.}{: #1.}}
   {exer.\theexercise}%
   \addtocounter{exercise}{-1}%
-  \IfNoValueTF{#1}{\LPS@oldexercise}{\LPS@oldexercise[#1]}}{}
+  \IfNoValueTF{#1}{\LPS@oldexercise}{\LPS@oldexercise[#1]}}%
+  {\LPS@oldendexercise}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Handle points at beginning/end of exercise
