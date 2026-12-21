@@ -98,10 +98,10 @@
 \RequirePackage{slashed}
 \RequirePackage{siunitx}
 \RequirePackage{tabularx}
-
-%% UTF8 always!
-\RequirePackage[T1]{fontenc}
-\RequirePackage[utf8]{inputenc}
+\RequirePackage{iftex}
+\iftutex\else
+  \RequirePackage[T1]{fontenc}
+\fi
 \RequirePackage{lmodern}
 \RequirePackage{microtype}
 

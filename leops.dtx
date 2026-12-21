@@ -439,10 +439,24 @@
 \RequirePackage{slashed}
 \RequirePackage{siunitx}
 \RequirePackage{tabularx}
-
-%% UTF8 always!
-\RequirePackage[T1]{fontenc}
-\RequirePackage[utf8]{inputenc}
+%    \end{macrocode}
+%
+% The font encoding depends on the engine.  Lua\TeX\ and Xe\TeX\
+% already use the Unicode (TU) font encoding with the OpenType Latin
+% Modern fonts, and loading \textsf{fontenc} there would replace them
+% with 8-bit fonts, so the T1 encoding is only loaded for pdf\TeX.
+% \textsf{lmodern} is loaded with every engine: with pdf\TeX\ it selects
+% Latin Modern for text and math, and with Lua\TeX\ and Xe\TeX\ it still
+% selects Latin Modern for math, which would otherwise fall back to
+% Computer Modern.  \textsf{inputenc} is not needed at all: UTF-8 has
+% been the default input encoding of \LaTeX\ since 2018.
+% \changes{v2.1}{2026/12/21}{Load \textsf{fontenc} only for pdf\TeX;
+%   drop \textsf{inputenc}}
+%    \begin{macrocode}
+\RequirePackage{iftex}
+\iftutex\else
+  \RequirePackage[T1]{fontenc}
+\fi
 \RequirePackage{lmodern}
 \RequirePackage{microtype}
 

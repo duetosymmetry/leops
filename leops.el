@@ -47,7 +47,7 @@ Return value is a list of paths."
   (lambda ()
     (TeX-run-style-hooks "article" "geometry" "amsmath" "amssymb"
                          "amsfonts" "amsthm" "xcolor" "tabularx"
-                         "fontenc" "inputenc" "enumitem" "fancyhdr"
+                         "iftex" "fontenc" "enumitem" "fancyhdr"
                          "hyperref" "graphicx" "bm" "verbatim"
                          "caption" "tcolorbox" "tikz" "siunitx"
                          "fifo-stack")
